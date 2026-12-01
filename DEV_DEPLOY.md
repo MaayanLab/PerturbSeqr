@@ -1,12 +1,21 @@
 # Dev deployment
 
-Run from the repo root with the dev `.env` and the existing Compose project name.
-Dev stores enrichment indexes in MinIO; library files come from AWS S3.
-Library setup jobs use the existing `perturbseqr-env` secret.
+Run from the repo root with the dev `.env` ([example](.env.dev.example)) and
+the existing Compose project name in namespace `johnkgardner`. Dev has its own
+PostgreSQL database and stores enrichment indexes in MinIO (`data/enrich/`).
+Manifest-driven `library-setup` reads public library files from AWS S3; the
+legacy dev `ingest` service in Compose is configured to read GMTs from MinIO.
+Library setup jobs use the existing `perturbseqr-env` secret in `johnkgardner`.
+
+For a registry-only switch, verify fresh Pods can pull the existing tags from
+`ghcr.io/maayanlab` in the dev namespace, then go straight to step 3 below.
 
 ```bash
 eval "$(sshkube init -s ssh.k8s.maayanlab.cloud)"
+kubectl config current-context
 ```
+
+Confirm the context targets dev before applying changes.
 
 ## Update services
 
@@ -21,9 +30,9 @@ eval "$(sshkube init -s ssh.k8s.maayanlab.cloud)"
    gh workflow run build-enrich.yml --ref "$REF" -f tag="$ENRICH_TAG"
    ```
 
-2. **First catalog upgrade only:** Follow steps 1–2 under **Publish a library**
-   with `SLUG=''` to apply migrations and register existing libraries. Wait for the
-   job to succeed before deploying.
+2. **First catalog upgrade only:** Back up PostgreSQL, then follow steps 1–2 under
+   [Publish a library](#publish-a-library) with `SLUG=''` to apply migrations and
+   register existing libraries. Wait for the job to succeed before deploying.
 
 3. Once the service builds pass, check the diff, then deploy:
 
@@ -51,7 +60,7 @@ dev catalog must already be initialized.
 2. Once the build passes, run the setup job:
 
    ```bash
-   LIBRARY_SETUP_IMAGE="johnkgardner/perturbseqr-ingest:$TAG" LIBRARY_RELEASE="$SLUG" \
+   LIBRARY_SETUP_IMAGE="ghcr.io/maayanlab/perturbseqr-ingest:$TAG" LIBRARY_RELEASE="$SLUG" \
      envsubst '${LIBRARY_SETUP_IMAGE} ${LIBRARY_RELEASE}' < k8s/library-setup-job.yaml |
      kubectl -n johnkgardner create -f -
    ```

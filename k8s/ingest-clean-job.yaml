@@ -11,7 +11,7 @@ spec:
       restartPolicy: Never
       containers:
       - name: ingest
-        image: johnkgardner/perturbseqr-ingest:0.2.54
+        image: ghcr.io/maayanlab/perturbseqr-ingest:0.2.54
         env:
         - name: POSTGRES_PASSWORD
           valueFrom: { secretKeyRef: { name: perturbseqr-env, key: POSTGRES_PASSWORD } }
@@ -19,7 +19,7 @@ spec:
           valueFrom: { secretKeyRef: { name: perturbseqr-env, key: MINIO_ROOT_PASSWORD, optional: true } }
         - name: DATABASE_URL
           value: postgres://postgres:$(POSTGRES_PASSWORD)@perturbseqr-postgres/postgres?sslmode=disable
-        - { name: MINIO_ENDPOINT, value: perturbseqr-minio:9000 }
+        - { name: MINIO_ENDPOINT, value: "perturbseqr-minio:9000" }
         - { name: MINIO_ROOT_USER, value: minio }
         - { name: MINIO_SECURE,    value: "false" }
         - name: INGEST_S3_ENDPOINT
@@ -35,5 +35,5 @@ spec:
         # Temporary AWS credentials only. Leave unset otherwise.
         - name: AWS_SESSION_TOKEN
           valueFrom: { secretKeyRef: { name: perturbseqr-env, key: AWS_SESSION_TOKEN, optional: true } }
-        - { name: ENRICH_URL,      value: http://perturbseqr-enrich:8000 }
+        - { name: ENRICH_URL,      value: "http://perturbseqr-enrich:8000" }
         - { name: INGEST_CLEAN,    value: "true" }

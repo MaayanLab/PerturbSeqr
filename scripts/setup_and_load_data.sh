@@ -145,8 +145,8 @@ if [ "$LOCAL" = true ]; then
     echo "Image tag: $IMAGE_TAG"
 
     # Check if images already exist (skip build if they do, unless --rebuild)
-    ENRICH_EXISTS=$(docker images -q "johnkgardner/perturbseqr-enrich:$IMAGE_TAG" 2>/dev/null)
-    POSTGRES_EXISTS=$(docker images -q "johnkgardner/perturbseqr-postgres:$IMAGE_TAG" 2>/dev/null)
+    ENRICH_EXISTS=$(docker images -q "ghcr.io/maayanlab/perturbseqr-enrich:$IMAGE_TAG" 2>/dev/null)
+    POSTGRES_EXISTS=$(docker images -q "ghcr.io/maayanlab/perturbseqr-postgres:$IMAGE_TAG" 2>/dev/null)
 
     if [ "$REBUILD" = true ] || [ -z "$ENRICH_EXISTS" ] || [ -z "$POSTGRES_EXISTS" ]; then
         echo "Building local $ARCH images (tag: $IMAGE_TAG)..."
