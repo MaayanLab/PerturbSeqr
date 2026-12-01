@@ -96,10 +96,11 @@ credentials in the setup container; index storage remains configured on enrichme
 
 ### First upgrade of an existing database
 
-1. Back up PostgreSQL and run `library-setup` **without a release manifest**. This applies
+1. Back up PostgreSQL and record its matching index objects.
+   Run `library-setup` **without a release manifest**. This applies
    pending migrations and backfills the 16 legacy manifests without rewriting existing
    signatures. It preserves signature IDs, download counters and the active background.
-   Rebuild the job image if the migration changed. The migration uses a short lock timeout
+   Use a job image that includes all current migrations. The catalog migration uses a short lock timeout
    and rolls back on failure; if an existing transaction blocks it, resolve that first
    and rerun the catalog-only job.
 2. Deploy the catalog-aware app and enrichment service against that database. Verify the
@@ -142,7 +143,7 @@ LIBRARY_RELEASE=ginkgo-reframe envsubst '${LIBRARY_SETUP_IMAGE} ${LIBRARY_RELEAS
 Follow the logs for the generated Job name. The job selects the bundled manifest
 by slug and logs each publication. Rerunning an active release skips its index
 and publication. A failed candidate stays unpublished, so the same job can be rerun
-after resolving the error. Keep previous index objects for rollback.
+after resolving the error. Keep previous index objects for generation rollback.
 
 ## Optional source preparation
 
@@ -174,6 +175,7 @@ Database integration tests require `LIBRARY_TEST_DATABASE_URL` pointing to a ded
 empty database whose name ends in `_test`. They apply migrations and exercise legacy
 backfill, guest visibility, alias search, and publication conflict detection.
 No production connection is needed for local validation/build.
+For reFRAME H5AD verification tests, add `--with h5py` to `uv run`.
 
 To include the real S3/enrichment lifecycle test, also set `LIBRARY_TEST_S3_ENDPOINT`
 and `LIBRARY_TEST_ENRICH_URL` to disposable localhost services. That test uses bucket

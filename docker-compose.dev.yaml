@@ -1,7 +1,7 @@
 services:
   perturbseqr-postgres:
     build: db
-    image: johnkgardner/perturbseqr-postgres:0.2.45
+    image: ghcr.io/maayanlab/perturbseqr-postgres:0.2.45
     platform: linux/amd64
     restart: unless-stopped
     shm_size: 1Gb
@@ -19,7 +19,7 @@ services:
       retries: 5
 
   perturbseqr-minio:
-    image: johnkgardner/perturbseqr-minio:RELEASE.2025-09-07T16-13-09Z
+    image: ghcr.io/maayanlab/perturbseqr-minio:RELEASE.2025-09-07T16-13-09Z
     pull_policy: missing
     platform: linux/amd64
     restart: unless-stopped
@@ -48,7 +48,7 @@ services:
 
   perturbseqr-enrich:
     build: enrich
-    image: johnkgardner/perturbseqr-enrich:0.2.55-rc.1
+    image: ghcr.io/maayanlab/perturbseqr-enrich:0.2.55-rc.1
     platform: linux/amd64
     restart: unless-stopped
     deploy:
@@ -74,7 +74,7 @@ services:
       context: .
       args:
         - NEXT_PUBLIC_MINIO_URL=https://s3.perturbseqr.k8s.maayanlab.cloud/data
-    image: johnkgardner/perturbseqr-app:0.2.55-rc.2-dev
+    image: ghcr.io/maayanlab/perturbseqr-app:0.2.55-rc.2-dev
     platform: linux/amd64
     restart: unless-stopped
     environment:
@@ -96,7 +96,7 @@ services:
 
   perturbseqr-mcp:
     build: mcp
-    image: johnkgardner/perturbseqr-mcp:0.2.51
+    image: ghcr.io/maayanlab/perturbseqr-mcp:0.2.51
     platform: linux/amd64
     restart: unless-stopped
     environment:
@@ -111,7 +111,7 @@ services:
 
   minio-setup:
     build: minio
-    image: johnkgardner/perturbseqr-minio-setup:0.2.45
+    image: ghcr.io/maayanlab/perturbseqr-minio-setup:0.2.45
     platform: linux/amd64
     restart: "no"
     x-kubernetes:
@@ -141,7 +141,7 @@ services:
     build:
       context: .
       dockerfile: ingest/Dockerfile
-    image: johnkgardner/perturbseqr-ingest:0.2.54
+    image: ghcr.io/maayanlab/perturbseqr-ingest:0.2.54
     platform: linux/amd64
     restart: "no"
     x-kubernetes:

@@ -5,34 +5,41 @@ A comprehensive perturbation-signature search engine integrating connectivity ma
 ## Deployments
 
 - **Production:** https://perturbseqr.maayanlab.cloud
-- **Dev:** https://perturbseqr.k8s.dev.maayanlab.cloud
-- **GraphQL API:** https://perturbseqr.maayanlab.cloud/graphiql
+- **Dev:** https://perturbseqr.k8s.maayanlab.cloud
+- **GraphQL API:** https://perturbseqr.maayanlab.cloud/graphql ([GraphiQL](https://perturbseqr.maayanlab.cloud/graphiql))
 
 ## Local Quick Start
 
 Runs the stack via Docker Compose, using AWS S3 for ingest, downloads, and enrichment indexes. The dev cluster retains MinIO; see [DEV_DEPLOY.md](DEV_DEPLOY.md).
 
+The prebuilt images are in `ghcr.io/maayanlab`. If you have package access,
+authenticate Docker to `ghcr.io` before pulling. The commands below build the
+project images locally instead.
+
 ```bash
 cp .env.example .env
 # Edit .env: supply AWS credentials and set ENRICH_S3_PREFIX to a unique
 # enrich/local-<identifier>/ prefix for this database (never enrich/production/).
-docker compose build perturbseqr-enrich ingest
-docker compose up -d
+docker compose build perturbseqr-postgres perturbseqr-enrich perturbseqr-app perturbseqr-mcp ingest
+docker compose up -d --pull never
 # Read GMTs already stored at the root of the AWS perturbseqr bucket
-COMPOSE_PROFILES=jobs docker compose run --rm ingest
+docker compose run --rm --pull never ingest
 ```
 
 - App: http://localhost:3000
 - GraphiQL: http://localhost:3000/graphiql
 
+The bulk ingest step loads the legacy libraries. For manifest-driven releases
+such as reFRAME, follow the [library setup guide](libraries/README.md).
+
 ### Use the existing local index store
 
 If your local database already uses MinIO for enrichment backups, use
 [`docker-compose.local-index.yaml`](docker-compose.local-index.yaml). It pins
-`johnkgardner/perturbseqr-minio:RELEASE.2025-09-07T16-13-09Z` and reuses the Compose
+`ghcr.io/maayanlab/perturbseqr-minio:RELEASE.2025-09-07T16-13-09Z` and reuses the Compose
 project's `minio-data` volume and existing `data` bucket. Set `MINIO_ROOT_PASSWORD`
 to the existing store's password and use the same project name as the running database.
-On Apple Silicon, run:
+Authenticate to GHCR if the MinIO package requires it. On Apple Silicon, run:
 
 ```bash
 docker compose -f docker-compose.yaml -f docker-compose.arm64.yaml \
@@ -45,29 +52,38 @@ reads the manifest's GMT and metadata from AWS S3, and Downloads uses the public
 
 ## Frontend Development
 
-Run only the backend services in docker; run the Next.js app with hot reload:
+Run the backend services in Docker and the Next.js app with hot reload on the
+host (Node.js 22). If the full stack is running, stop `perturbseqr-app` first
+to free port 3000. Initialize a fresh database with the Quick Start's bulk
+ingest step before starting Next.js so GraphQL code generation has a schema.
 
 ```bash
 cp .env.example .env
 # Supply AWS credentials and a unique local ENRICH_S3_PREFIX as above
-docker compose build perturbseqr-enrich
-docker compose up -d perturbseqr-postgres perturbseqr-enrich
+# Keep the host-side DATABASE_URL in sync with POSTGRES_PASSWORD
+docker compose build perturbseqr-postgres perturbseqr-enrich
+docker compose up -d --pull never perturbseqr-postgres perturbseqr-enrich
 npm install && npm run dev
 ```
 
 ## Reset
 
-Wipe local PostgreSQL volumes and rebuild from the existing AWS GMTs. This leaves AWS objects intact:
+For a disposable local stack using the base Compose file, the following deletes
+the local PostgreSQL volume and reloads the legacy libraries from AWS GMTs.
+This does not delete AWS objects, but the new database will create a new index
+in your local prefix. Use a fresh local prefix and check the Compose project
+before running. Adding the MinIO override to `down -v` also deletes its local
+index volume. This is not a backup or restore procedure.
 
 ```bash
 docker compose down -v
-docker compose up -d
-COMPOSE_PROFILES=jobs docker compose run --rm ingest
+docker compose up -d --pull never
+docker compose run --rm --pull never ingest
 ```
 
 ## Deploy
 
-See [DEV_DEPLOY.md](DEV_DEPLOY.md) for the dev Kubernetes cluster deployment workflow.
+See [DEPLOY.md](DEPLOY.md) for production and [DEV_DEPLOY.md](DEV_DEPLOY.md) for dev.
 
 ## Add a library
 

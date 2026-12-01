@@ -1,7 +1,8 @@
 # Local-only override for keeping enrichment backups in the existing MinIO store.
 services:
   perturbseqr-minio:
-    image: johnkgardner/perturbseqr-minio:RELEASE.2025-09-07T16-13-09Z
+    image: ghcr.io/maayanlab/perturbseqr-minio:RELEASE.2025-09-07T16-13-09Z
+    platform: linux/amd64
     pull_policy: missing
     restart: unless-stopped
     command: ["server", "/data"]
