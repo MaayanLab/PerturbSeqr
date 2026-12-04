@@ -14,6 +14,8 @@ PERTURBSEQR_API_URL=http://localhost:3000/graphql npm start
 
 Connect to client at `http://localhost:5000/mcp`.
 
+The `create_enrichment_link` tool accepts the same `genes` or `genesUp` and `genesDown` and optional `libraryNames` as the search. It saves the inputs and returns a shareable Bar Graphs URL. Set `PUBLIC_URL` to the public web origin when the API uses another hostname.
+
 ## Project Structure
 
 ```text
@@ -25,6 +27,7 @@ mcp/
 │   │   ├── TermSearchTool.ts
 │   │   ├── GetGeneSetGenesTool.ts
 │   │   ├── GetOverlapTool.ts
+│   │   ├── CreateEnrichmentLinkTool.ts
 │   │   ├── ListDatasetsTool.ts
 │   │   └── index.ts
 │   ├── api.ts             # Shared GraphQL requests

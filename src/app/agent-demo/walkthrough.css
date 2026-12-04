@@ -1,0 +1,539 @@
+/* The site keeps its standard content column; the desktop replay can use a wider stage. */
+.codex-walkthrough > .card {
+  width: min(90rem, calc(100vw - clamp(1rem, 5vw, 5rem)));
+  margin-inline-start: 50%;
+  transform: translateX(-50%);
+}
+.codex-walkthrough .card-body {
+  container: replay / inline-size;
+}
+.codex-walkthrough .replay-heading,
+.codex-walkthrough .player,
+.codex-walkthrough .chapters,
+.codex-walkthrough .caption,
+.codex-walkthrough .apptop,
+.codex-walkthrough .railhead,
+.codex-walkthrough .railitems > span,
+.codex-walkthrough .railfoot,
+.codex-walkthrough .railthread,
+.codex-walkthrough .work-line,
+.codex-walkthrough .composer-tools,
+.codex-walkthrough .scope,
+.codex-walkthrough .scope span,
+.codex-walkthrough .browsertab,
+.codex-walkthrough .location,
+.codex-walkthrough .location a,
+.codex-walkthrough .attachment {
+  display: flex;
+  align-items: center;
+}
+.codex-walkthrough .replay-heading,
+.codex-walkthrough .caption {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.codex-walkthrough [hidden] {
+  display: none !important;
+}
+.codex-walkthrough #copy .icon {
+  width: 14px;
+  height: 14px;
+}
+.codex-walkthrough .icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.codex-walkthrough .app-window {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --panel: #1b1b1b;
+  --subtle: #a2a2a2;
+  display: flex;
+  height: clamp(33rem, 57cqw, 49rem);
+  overflow: hidden;
+  border: 1px solid #38393e;
+  border-radius: 14px;
+  background: var(--panel);
+  color: #ededed;
+  box-shadow:
+    0 18px 42px -15px #26324866,
+    0 2px 6px #303a462b;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.codex-walkthrough .rail {
+  width: 13rem;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(115deg, #262629, #242425);
+  border-right: 1px solid #ffffff0e;
+  color: #d5d5d5;
+}
+.codex-walkthrough .railhead {
+  padding: 0 14px 0 16px;
+  height: 44px;
+  justify-content: space-between;
+  color: #a6a6a8;
+}
+.codex-walkthrough .lights {
+  display: flex;
+  gap: 7px;
+}
+.codex-walkthrough .lights b {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff6058;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.codex-walkthrough .lights b:nth-child(2) {
+  background: #ffbd2f;
+}
+.codex-walkthrough .lights b:last-child {
+  background: #28c840;
+}
+.codex-walkthrough .railitems {
+  padding: 12px 9px;
+  font-size: 13px;
+}
+.codex-walkthrough .railitems > span,
+.codex-walkthrough .railfoot,
+.codex-walkthrough .railthread {
+  gap: 10px;
+  padding: 6px 7px;
+}
+.codex-walkthrough .railgroup {
+  margin: 26px 7px 3px;
+  font-size: 11px;
+  color: #99999e;
+  font-weight: 600;
+}
+.codex-walkthrough .railthread {
+  background: #38383a;
+  border: 1px solid #ffffff05;
+  border-radius: 6px;
+  font-size: 12px;
+  margin: 3px 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.codex-walkthrough .railthread svg {
+  width: 13px;
+  height: 13px;
+}
+.codex-walkthrough .railfoot {
+  margin: auto 7px 11px;
+  font-size: 12px;
+  color: #b4b4b8;
+}
+.codex-walkthrough .desk {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.codex-walkthrough .apptop {
+  height: 43px;
+  flex: none;
+  gap: 9px;
+  padding: 0 16px;
+  border-bottom: 1px solid #ffffff0b;
+  font-size: 12px;
+  color: #c9c9cc;
+}
+.codex-walkthrough .apptop img {
+  width: 17px;
+  height: 17px;
+}
+.codex-walkthrough .apptop strong {
+  font-weight: 560;
+  color: #eee;
+}
+.codex-walkthrough .crumb {
+  color: #777;
+}
+.codex-walkthrough .threadname {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.codex-walkthrough .topright {
+  margin-left: auto;
+  color: #aaa;
+}
+.codex-walkthrough .mobile-lights {
+  display: none;
+}
+.codex-walkthrough .split {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.codex-walkthrough .thread {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.codex-walkthrough .stream {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+  flex: 1;
+}
+.codex-walkthrough .messages,
+.codex-walkthrough .compose-block {
+  width: min(100%, 694px);
+  margin-inline: auto;
+}
+.codex-walkthrough .messages {
+  padding: 20px clamp(16px, 2.45vw, 38px) 12px;
+}
+.codex-walkthrough .user-message {
+  margin: 0 0 14px auto;
+  width: fit-content;
+  max-width: 88%;
+  padding: 10px 13px;
+  background: #303030;
+  border: 1px solid #ffffff06;
+  border-radius: 15px 15px 4px 15px;
+  color: #f0f0f0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.codex-walkthrough .agent-message {
+  font-size: 15px;
+  margin: 8px 0 16px;
+}
+.codex-walkthrough .agent-message p {
+  margin: 6px 0;
+}
+.codex-walkthrough .agent-message strong {
+  font-weight: 640;
+}
+.codex-walkthrough .work-line {
+  gap: 7px;
+  color: var(--subtle);
+  font-size: 12px;
+  margin: 7px 0;
+}
+.codex-walkthrough .work-line svg {
+  width: 13px;
+  height: 13px;
+}
+.codex-walkthrough .work-line code {
+  font:
+    11.5px/1.5 ui-monospace,
+    Menlo,
+    monospace;
+}
+.codex-walkthrough .attachment {
+  gap: 5px;
+  font-size: 11px;
+  width: fit-content;
+  text-decoration: none;
+  background: #414144;
+  padding: 3px 6px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+.codex-walkthrough .attachment svg {
+  width: 12px;
+  height: 12px;
+}
+.codex-walkthrough #welcome {
+  position: absolute;
+  inset: 0 0 112px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: #e0e0e0;
+  font-size: clamp(20px, 2.6vw, 33px);
+  font-weight: 520;
+  letter-spacing: -0.055em;
+}
+.codex-walkthrough #welcome img {
+  width: 43px;
+  height: 43px;
+}
+.codex-walkthrough .compose-block {
+  padding: 7px clamp(14px, 2.2vw, 32px) 9px;
+}
+.codex-walkthrough .composer {
+  background: #2a2a2a;
+  border: 1px solid #48484a;
+  border-radius: 14px;
+  box-shadow: 0 3px 9px #0002;
+  padding: 10px 12px 7px;
+}
+.codex-walkthrough .composer-tools {
+  gap: 9px;
+  color: #bcbcbf;
+  font-size: 11px;
+}
+.codex-walkthrough .composer-tools > .icon:nth-of-type(2) {
+  width: 11px;
+}
+.codex-walkthrough .send {
+  margin-left: auto;
+  border-radius: 50%;
+  background: #d3d3d4;
+  color: #242424;
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+}
+.codex-walkthrough .send svg {
+  width: 14px;
+}
+.codex-walkthrough .mode {
+  margin-left: 2px;
+}
+.codex-walkthrough #draft {
+  font-size: 13px;
+  min-height: 27px;
+  line-height: 1.4;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+.codex-walkthrough #draft.placeholder {
+  color: #929295;
+}
+.codex-walkthrough .typing:after {
+  content: "";
+  display: inline-block;
+  height: 1em;
+  margin-left: 1px;
+  border-right: 1px solid currentColor;
+  vertical-align: -0.12em;
+}
+.codex-walkthrough .scope {
+  gap: 16px;
+  color: #96969a;
+  font-size: 10.5px;
+  margin: 6px 4px 0;
+}
+.codex-walkthrough .scope span {
+  gap: 4px;
+}
+.codex-walkthrough .scope svg {
+  width: 12px;
+  height: 12px;
+}
+.codex-walkthrough .browser {
+  width: 0;
+  visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #202022;
+  transition: width 0.55s cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+.codex-walkthrough .has-browser .browser {
+  visibility: visible;
+  width: 56%;
+  border-left: 1px solid #414144;
+}
+.codex-walkthrough .browsertab,
+.codex-walkthrough .location {
+  height: 31px;
+  flex: none;
+  padding: 0 9px;
+  gap: 7px;
+  color: #d0d0d0;
+  white-space: nowrap;
+  font-size: 11px;
+  border-bottom: 1px solid #ffffff12;
+}
+.codex-walkthrough .browsertab svg,
+.codex-walkthrough .location svg {
+  width: 13px;
+  height: 13px;
+}
+.codex-walkthrough .location {
+  background: #242425;
+  height: 34px;
+}
+.codex-walkthrough .location a {
+  gap: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+.codex-walkthrough .location a:nth-last-child(2) {
+  background: #313133;
+  border-radius: 5px;
+  padding: 3px 6px;
+  flex: 1;
+}
+.codex-walkthrough .web-screen {
+  min-height: 0;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  background: #f3f4f6;
+}
+.codex-walkthrough .web-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: top center;
+}
+.codex-walkthrough .has-browser .messages {
+  padding-inline: clamp(13px, 1.6vw, 25px);
+}
+.codex-walkthrough .has-browser .compose-block {
+  padding-inline: 12px;
+}
+
+.codex-walkthrough .player {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.codex-walkthrough #time {
+  flex: 1;
+  min-width: 40px;
+  accent-color: currentColor;
+  height: 4px;
+}
+.codex-walkthrough #clock {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.codex-walkthrough .caption {
+  flex-wrap: wrap;
+}
+.codex-walkthrough .caption a,
+.codex-walkthrough .chart-link {
+  text-decoration: underline;
+}
+.codex-walkthrough .caption a svg {
+  display: inline;
+  width: 14px;
+  height: 14px;
+}
+.codex-walkthrough #copy-fallback textarea {
+  width: 100%;
+  padding: 0.5rem;
+}
+/* Reserve room for a readable chart before allocating space to the project rail. */
+@container replay (max-width: 79rem) {
+  .codex-walkthrough .has-browser .rail {
+    display: none;
+  }
+  .codex-walkthrough .has-browser .mobile-lights {
+    display: flex;
+  }
+}
+@container replay (max-width: 52rem) {
+  /* Allow a whole library card plus the desktop and browser toolbars. */
+  .codex-walkthrough .app-window {
+    height: clamp(33rem, calc(72cqw + 7.5rem), 46rem);
+  }
+  .codex-walkthrough .rail {
+    display: none;
+  }
+  .codex-walkthrough .mobile-lights {
+    display: flex;
+  }
+  .codex-walkthrough .mobile-lights b {
+    width: 9px;
+    height: 9px;
+  }
+  .codex-walkthrough .has-browser .browser {
+    width: 100%;
+    border: 0;
+  }
+  .codex-walkthrough .has-browser .thread {
+    display: none;
+  }
+  .codex-walkthrough .user-message {
+    max-width: 92%;
+  }
+}
+@container replay (max-width: 36rem) {
+  .codex-walkthrough .app-window {
+    height: clamp(27rem, 112cqw, 36rem);
+  }
+  .codex-walkthrough .apptop {
+    height: 36px;
+  }
+  .codex-walkthrough .caption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .codex-walkthrough .player {
+    gap: 5px;
+  }
+  .codex-walkthrough .chapters {
+    gap: 0;
+  }
+  .codex-walkthrough .chapters button {
+    padding: 0 5px;
+  }
+  .codex-walkthrough .player > button:last-child {
+    display: none;
+  }
+  .codex-walkthrough #clock {
+    font-size: 11px;
+  }
+  .codex-walkthrough .messages {
+    padding-top: 14px;
+  }
+}
+@media (max-width: 579px) {
+  html:has(.codex-walkthrough) {
+    min-width: 0 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .codex-walkthrough .browser {
+    transition: none;
+  }
+}
+
+.codex-walkthrough .railitems > span {
+  white-space: nowrap;
+  overflow: hidden;
+}
+.codex-walkthrough .railthread {
+  display: block;
+  text-overflow: ellipsis;
+}
+.codex-walkthrough .railthread svg {
+  margin-right: 7px;
+}
+.codex-walkthrough .setup-trace {
+  margin: 8px 0;
+  color: var(--subtle);
+  font-size: 12px;
+}
+.codex-walkthrough .setup-trace summary {
+  cursor: pointer;
+}
+.codex-walkthrough .setup-trace code {
+  display: block;
+  margin: 4px 0 4px 12px;
+  padding: 2px 6px;
+  border-left: 1px solid #4c4c4c;
+  font:
+    11px/1.45 ui-monospace,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}

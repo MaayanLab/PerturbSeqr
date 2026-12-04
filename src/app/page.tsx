@@ -44,6 +44,9 @@ function HomeContent() {
       <p className="text-center text-base mb-4 max-w-2xl">
         Search through <Stats show_gene_sets bold /> created from <b>{resourceCount}</b> Connectivity Mapping resources organized into <b>{libraryCount}</b> gene set libraries, <b>{drugLibraryCount}</b> drug perturbation and <b>{geneLibraryCount}</b> gene perturbation followed by expression.
       </p>
+      <a href="/agent-demo" className="mb-4 text-sm underline">
+        See how to use Perturb-Seqr in Codex
+      </a>
       {/* Wrapper to align dataset icons with cards below */}
       <div className="w-full max-w-[904px]">
         {/* Dataset icons filter - centered below header */}

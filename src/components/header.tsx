@@ -2,19 +2,22 @@
 import React from "react";
 import Nav from "./nav";
 import Stats from "@/components/stats";
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 
 export default function Header() {
+  const showNavigation = usePathname() !== '/agent-demo'
   const searchParams = useSearchParams()
   if (searchParams?.get('embed') !== null) return null
   return (
     <header>
       <div className="navbar block text-center">
-        <div className="navbar-center">
-          <ul className="menu menu-horizontal gap-3 text-lg justify-center">
-            <Nav />
-          </ul>
-        </div>
+        {showNavigation && (
+          <div className="navbar-center">
+            <ul className="menu menu-horizontal gap-3 text-lg justify-center">
+              <Nav />
+            </ul>
+          </div>
+        )}
         <div className="navbar-center ml-5">
           <React.Suspense
             fallback={

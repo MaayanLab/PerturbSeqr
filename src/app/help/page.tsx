@@ -776,6 +776,9 @@ df = ps.term_search("STAT3")`}</code>
               GitHub Link
             </a>).
           </p>
+          <p className="my-4">
+            <a className="underline" href="/agent-demo">Watch a search in Codex</a> to see how to set up Perturb-Seqr and open mimicker and reverser bar charts in the app.
+          </p>
           <h3 className="text-lg font-semibold mb-2 mt-6" id="skills">SKILL.md</h3>
           <p>
             The Perturb-Seqr{' '}
@@ -865,6 +868,7 @@ df = ps.term_search("STAT3")`}</code>
             <li><code>term_search</code>: Find reference signatures by terms such as a drug, gene, or cell line.</li>
             <li><code>get_gene_set_genes</code>: Retrieve genes and annotations for a reference signature using its ID.</li>
             <li><code>get_overlap</code>: Retrieve genes shared by an input gene set and a reference signature.</li>
+            <li><code>create_enrichment_link</code> saves the input gene sets and returns a shareable Bar Graphs link.</li>
             <li><code>list_datasets</code>: List available gene set libraries and their signature counts.</li>
           </ul>
           <figure className="my-4">
